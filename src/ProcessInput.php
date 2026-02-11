@@ -1,8 +1,6 @@
 <?php
 
-namespace App\Utils\Process;
-
-use Symfony\Component\Console\Exception\InvalidArgumentException;
+namespace ParallelProcess;
 
 class ProcessInput implements \Stringable
 {
@@ -182,7 +180,7 @@ class ProcessInput implements \Stringable
                 $token .= $match[1];
             } else {
                 // should never happen
-                throw new InvalidArgumentException(sprintf('Unable to parse input near "... %s ...".', substr($input, $cursor, 10)));
+                throw new \InvalidArgumentException(sprintf('Unable to parse input near "... %s ...".', substr($input, $cursor, 10)));
             }
 
             $cursor += \strlen($match[0]);

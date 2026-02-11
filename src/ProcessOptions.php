@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Utils\Process;
+namespace ParallelProcess;
 
 class ProcessOptions
 {

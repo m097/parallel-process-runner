@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Utils\Process;
+namespace ParallelProcess;
 
 use Symfony\Component\Process\Process;
 
@@ -23,7 +23,7 @@ class ProcessManager
         $this->processRunner->run($process, $options);
     }
 
-    public function runParallelProcesses(ProcessQueue $processQueue, int $threadsCount, $options): void
+    public function runParallelProcesses(ProcessQueue $processQueue, int $threadsCount, ProcessOptions $options): void
     {
         $this->parallelProcessRunner->run($processQueue, $threadsCount, $options);
     }

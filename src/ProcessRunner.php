@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Utils\Process;
+namespace ParallelProcess;
 
 use Psr\Log\LoggerInterface;
 use Symfony\Component\Process\Exception\ProcessFailedException;

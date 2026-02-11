@@ -1,14 +1,18 @@
 <?php
 
-namespace App\Utils\Process;
+namespace ParallelProcess;
 
-use Doctrine\Common\Collections\ArrayCollection;
 use Symfony\Component\Process\Process;
 
 class ParallelProcessRunner
 {
-    public function __construct(private readonly ProcessRunnerInterface $processRunner)
-    {
+    private int $pollIntervalMicroseconds;
+
+    public function __construct(
+        private readonly ProcessRunnerInterface $processRunner,
+        int $pollIntervalMicroseconds = 500000
+    ) {
+        $this->pollIntervalMicroseconds = $pollIntervalMicroseconds;
     }
 
     public function run(ProcessQueue $processQueue, int $threadsCount, ProcessOptions $options): void
@@ -19,12 +23,11 @@ class ParallelProcessRunner
             );
         }
 
-        // todo: Do not depend on doctrine array collection
-        $activeProcesses = new ArrayCollection();
+        /** @var array<int, Process> $activeProcesses */
+        $activeProcesses = [];
 
-        while (!$activeProcesses->isEmpty() || !$processQueue->isEmpty()) {
-            /** @var Process $process */
-            foreach ($activeProcesses as $process) {
+        while ($activeProcesses !== [] || !$processQueue->isEmpty()) {
+            foreach ($activeProcesses as $processId => $process) {
                 if ($process->isRunning()) {
                     continue;
                 }
@@ -35,19 +38,19 @@ class ParallelProcessRunner
                     $finishedCallback($process);
                 }
 
-                $activeProcesses->removeElement($process);
+                unset($activeProcesses[$processId]);
             }
 
-            while (!$processQueue->isEmpty() && $activeProcesses->count() < $threadsCount) {
+            while (!$processQueue->isEmpty() && count($activeProcesses) < $threadsCount) {
                 /** @var Process $processToStart */
                 $processToStart = $processQueue->dequeue();
 
                 $this->processRunner->start($processToStart, $options);
 
-                $activeProcesses->add($processToStart);
+                $activeProcesses[spl_object_id($processToStart)] = $processToStart;
             }
 
-            usleep(500000); // 0.5 sec
+            usleep($this->pollIntervalMicroseconds);
         }
     }
 }

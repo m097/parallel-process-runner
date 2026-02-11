@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Utils\Process;
+namespace ParallelProcess;
 
 use Symfony\Component\Process\Process;
 
