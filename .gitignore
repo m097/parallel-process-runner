@@ -1,0 +1,12 @@
+/vendor/
+/.phpunit.cache/
+/.phpunit.result.cache
+/coverage/
+
+*.log
+*.tmp
+*.swp
+
+.DS_Store
+.idea/
+.vscode/

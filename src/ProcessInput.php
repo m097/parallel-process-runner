@@ -5,7 +5,7 @@ namespace ParallelProcess;
 class ProcessInput implements \Stringable
 {
     private const CONSOLE = 'bin/console';
-    private const REGEX_UNQUOTED_STRING = '([^\s\\\\]+?)';
+    private const REGEX_UNQUOTED_STRING = '([^\s\\\\"\']+?)';
     private const REGEX_QUOTED_STRING = '(?:"([^"\\\\]*(?:\\\\.[^"\\\\]*)*)"|\'([^\'\\\\]*(?:\\\\.[^\'\\\\]*)*)\')';
     private ?string $executor = null;
 
